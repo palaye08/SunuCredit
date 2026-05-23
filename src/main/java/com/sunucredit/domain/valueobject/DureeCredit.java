@@ -3,18 +3,11 @@ package com.sunucredit.domain.valueobject;
 
 import com.sunucredit.shared.DureeInvalideException;
 
-import java.util.Objects;
-
 /**
  * Value Object représentant la durée d'un crédit en mois.
  * Immutable — aucun setter.
- *
- * <p>Invariant : la durée doit être strictement comprise entre 3 et 60 mois.</p>
  */
 public final class DureeCredit {
-
-    private static final int DUREE_MIN = 3;
-    private static final int DUREE_MAX = 60;
 
     private final int mois;
 
@@ -25,17 +18,12 @@ public final class DureeCredit {
      * @throws DureeInvalideException si la durée est hors bornes
      */
     public DureeCredit(int mois) {
-        if (mois < DUREE_MIN || mois > DUREE_MAX) {
-            throw new DureeInvalideException(
-                    "La durée doit être comprise entre " + DUREE_MIN + " et " + DUREE_MAX
-                            + " mois. Reçu : " + mois + " mois");
+        if (mois < 3 || mois > 60) {
+            throw new DureeInvalideException("Durée " + mois + " mois hors plage [3 – 60]");
         }
         this.mois = mois;
     }
 
-    /**
-     * Retourne la durée en mois.
-     */
     public int getMois() {
         return mois;
     }
